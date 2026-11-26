@@ -1,7 +1,7 @@
 # Aura Ultra Premium — Chrome New Tab Dashboard
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/abhiram-tekulapalli/project_readme_assets/main/header.svg" alt="Aura Ultra Premium" width="100%" />
+  <img src="assets/readme_assets/header.svg" alt="Aura Ultra Premium" width="100%" />
 </p>
 
 <p align="center">
@@ -132,5 +132,5 @@ Designed and developed by **Tekulapalli Abhiram**
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/abhiram-tekulapalli/project_readme_assets/main/footer.svg" alt="Footer" width="100%" />
+  <img src="assets/readme_assets/footer.svg" alt="Footer" width="100%" />
 </p>
