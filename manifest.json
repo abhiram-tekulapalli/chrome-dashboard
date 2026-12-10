@@ -8,10 +8,7 @@
         "newtab": "index.html"
     },
     "permissions": [
-        "storage",
-        "notifications",
-        "alarms",
-        "windows"
+        "storage"
     ],
     "host_permissions": [
         "https://icons.duckduckgo.com/*",

@@ -24,31 +24,54 @@ export const CONFIG = {
         settings: 'aura_settings'
     },
     defaultLinks: {
-        'Development': [
+        'Development & Engineering': [
             { name: 'GitHub', url: 'https://github.com' },
             { name: 'Vercel', url: 'https://vercel.com' },
             { name: 'Netlify', url: 'https://netlify.com' },
             { name: 'Figma', url: 'https://figma.com' },
-            { name: 'StackOverflow', url: 'https://stackoverflow.com' }
+            { name: 'Firebase', url: 'https://firebase.google.com' },
+            { name: 'Supabase', url: 'https://supabase.com' },
+            { name: 'Render', url: 'https://render.com' },
+            { name: 'Excalidraw', url: 'https://excalidraw.com' }
         ],
-        'DSA & Logic': [
+        'DSA & Competitive Programming': [
+            { name: 'GeeksforGeeks', url: 'https://geeksforgeeks.org' },
             { name: 'LeetCode', url: 'https://leetcode.com' },
-            { name: 'Codeforces', url: 'https://codeforces.com' },
             { name: 'HackerRank', url: 'https://hackerrank.com' },
-            { name: 'GfG', url: 'https://geeksforgeeks.org' },
-            { name: 'TakeUForward', url: 'https://takeuforward.org' }
+            { name: 'Codeforces', url: 'https://codeforces.com' },
+            { name: 'Take U Forward', url: 'https://youtube.com/@takeUforward' },
+            { name: 'NeetCode', url: 'https://neetcode.io' }
         ],
-        'AI & Tools': [
-            { name: 'Gemini', url: 'https://gemini.google.com' },
-            { name: 'Claude', url: 'https://claude.ai' },
-            { name: 'Perplexity', url: 'https://perplexity.ai' },
-            { name: 'CanIUse', url: 'https://caniuse.com' }
-        ],
-        'Workspace': [
+        'AI Tools & Intelligence': [
             { name: 'ChatGPT', url: 'https://chatgpt.com' },
+            { name: 'Claude', url: 'https://claude.ai' },
+            { name: 'Gemini', url: 'https://gemini.google.com' },
+            { name: 'Perplexity', url: 'https://perplexity.ai' },
+            { name: 'Google AI Studio', url: 'https://aistudio.google.com' },
+            { name: 'NotebookLM', url: 'https://notebooklm.google.com' },
+            { name: 'Grok', url: 'https://grok.x.ai' }
+        ],
+        'Workspace & Productivity': [
             { name: 'Gmail', url: 'https://mail.google.com' },
-            { name: 'Notion', url: 'https://notion.so' },
+            { name: 'Google Drive', url: 'https://drive.google.com' },
+            { name: 'Google Docs', url: 'https://docs.google.com' },
+            { name: 'Google Sheets', url: 'https://sheets.google.com' },
+            { name: 'Google Slides', url: 'https://slides.google.com' },
+            { name: 'Google Calendar', url: 'https://calendar.google.com' },
+            { name: 'Google Meet', url: 'https://meet.google.com' },
             { name: 'YouTube', url: 'https://youtube.com' }
+        ],
+        'Social & Networking': [
+            { name: 'LinkedIn', url: 'https://linkedin.com' },
+            { name: 'WhatsApp Web', url: 'https://web.whatsapp.com' },
+            { name: 'X (Twitter)', url: 'https://x.com' },
+            { name: 'Reddit', url: 'https://reddit.com' },
+            { name: 'Instagram', url: 'https://instagram.com' },
+            { name: 'Discord', url: 'https://discord.com/app' },
+            { name: 'Telegram Web', url: 'https://web.telegram.org' },
+            { name: 'Threads', url: 'https://threads.net' },
+            { name: 'Quora', url: 'https://quora.com' },
+            { name: 'Stack Overflow', url: 'https://stackoverflow.com' }
         ]
     }
 };

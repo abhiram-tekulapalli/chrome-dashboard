@@ -34,12 +34,22 @@ const getDomain = (url) => {
 const sanitizeCustomLinks = (raw) => {
     if (!Array.isArray(raw)) return [];
     return raw
-        .map((item) => {
-            if (!item || typeof item !== 'object') return null;
+        .map((item, idx) => {
+            if (!item || typeof item !== 'object') {
+                console.debug(`[Links] Item ${idx}: not an object, skipping`);
+                return null;
+            }
 
             const name = truncate(String(item.name || ''), CONFIG.maxLinkNameLength);
             const url = normalizeUrl(String(item.url || '').trim());
-            if (!name || !url) return null;
+            if (!name) {
+                console.debug(`[Links] Item ${idx} (${item.url}): empty name, skipping`);
+                return null;
+            }
+            if (!url) {
+                console.debug(`[Links] Item ${idx} (${item.name}): invalid URL "${item.url}", skipping`);
+                return null;
+            }
 
             return {
                 id: typeof item.id === 'string' ? item.id : makeId(),
@@ -136,6 +146,8 @@ const render = () => {
 
     const customGrid = document.createElement('div');
     customGrid.className = 'app-grid';
+    // Make category titles span full width
+    customGrid.style.gridAutoFlow = 'dense';
 
     // Group custom links by category
     const byCategory = {};
@@ -154,24 +166,30 @@ const render = () => {
 
     let globalIndex = 0;
     sortedCategories.forEach(cat => {
-        const catTitle = document.createElement('h4');
-        catTitle.textContent = cat;
-        catTitle.style.cssText = `
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            margin: 1rem 0 0.5rem;
-            font-weight: 700;
-            border-top: 1px solid var(--glass-border);
-            padding-top: 0.75rem;
-        `;
-        if (globalIndex === 0) {
-            catTitle.style.marginTop = '0';
-            catTitle.style.borderTop = 'none';
-            catTitle.style.paddingTop = '0';
+        // Hide "Uncategorized" category title (it's the default, no need to show label)
+        const isUncategorized = cat === DEFAULT_CATEGORY;
+        if (!isUncategorized) {
+            const catTitle = document.createElement('h4');
+            catTitle.textContent = cat;
+            // Span full grid width so title doesn't take a column slot
+            catTitle.style.cssText = `
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: var(--text-muted);
+                margin: 1rem 0 0.5rem;
+                font-weight: 700;
+                border-top: 1px solid var(--glass-border);
+                padding-top: 0.75rem;
+                grid-column: 1 / -1;
+            `;
+            if (globalIndex === 0) {
+                catTitle.style.marginTop = '0';
+                catTitle.style.borderTop = 'none';
+                catTitle.style.paddingTop = '0';
+            }
+            customGrid.appendChild(catTitle);
         }
-        customGrid.appendChild(catTitle);
 
         byCategory[cat].forEach(link => {
             customGrid.appendChild(animateIn(createNode(link, true), globalIndex++));
@@ -221,7 +239,10 @@ const addCustomLink = async () => {
 };
 
 export const initLinks = async () => {
-    customLinks = sanitizeCustomLinks(await Storage.getJSON(CONFIG.keys.customLinks, []));
+    const stored = await Storage.getJSON(CONFIG.keys.customLinks, []);
+    console.debug('[Links] Stored custom links:', stored);
+    customLinks = sanitizeCustomLinks(stored);
+    console.debug('[Links] Sanitized custom links:', customLinks);
     void Storage.setJSON(CONFIG.keys.customLinks, customLinks);
 
     render();

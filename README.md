@@ -80,10 +80,10 @@ newtab-dashboard/
 | **Add Shortcut** | Click `+` button → enter name & URL → save |
 | **Edit/Delete** | Hover shortcut → click edit (✏️) or delete (🗑️) |
 | **Manage Tasks** | Click task input → type → Enter to add; click checkbox to complete |
-| **Take Notes** | Type in scratchpad area → auto-saves on blur |
-| **Pomodoro** | Click timer → select Focus/Break → Start/Pause/Reset |
+| **Take Notes** | Type in scratchpad area → saves automatically as you type |
+| **Pomodoro** | Use the timer's Start / Break / Reset buttons |
 | **Switch Theme** | Click ☀️/🌙 toggle in header |
-| **Change Background** | Click 🖼️ icon → upload image or choose preset |
+| **Change Background** | Click 🖼️ to restore the default abstract wallpaper |
 | **Backup Data** | Settings → **Export** → saves JSON file |
 | **Restore Data** | Settings → **Import** → select JSON file |
 | **Reset All** | Settings → **Reset** → confirm (irreversible) |
@@ -93,8 +93,9 @@ newtab-dashboard/
 ## 🔒 Privacy
 
 - **100% Local Storage** — All preferences, tasks, notes, and shortcuts stored in your browser via `chrome.storage.local`
-- **Zero External Requests** — No analytics, no tracking, no third-party services
-- **No Permissions Abuse** — Only `storage` and `activeTab` permissions declared
+- **No Analytics or Tracking** — No analytics, no tracking, no accounts
+- **Network Use Is Opt-In and Visible** — the only outbound requests are the optional speed test (`speed.cloudflare.com`, `www.google.com`) and site favicons (`icons.duckduckgo.com`). They are the sole entries in the CSP `connect-src` in `manifest.json`.
+- **Minimal Permissions** — only `storage`. No `alarms`, `notifications`, or `activeTab` are requested.
 - **Open Source** — Audit the code yourself
 
 ---
@@ -106,13 +107,13 @@ newtab-dashboard/
 - Basic knowledge of HTML/CSS/JS
 
 ### Making Changes
-1. Edit `index.html`, `app.js`, or `manifest.json`
+1. Edit files under `index.html`, `app/`, or `manifest.json`
 2. Go to `chrome://extensions`
 3. Click **Refresh** (🔄) on the extension card
 4. Open a new tab to test
 
 ### Manifest V3 Notes
-- Service worker for background tasks (if added)
+- Service worker (`background.js`) for install-time defaults and badge updates
 - `chrome.storage.local` for persistence
 - CSP-compliant inline scripts avoided
 

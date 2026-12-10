@@ -13,10 +13,26 @@ export const truncate = (value, maxLen) => value.trim().slice(0, maxLen);
 
 export const normalizeUrl = (rawUrl) => {
     if (!rawUrl || typeof rawUrl !== 'string') return null;
-    const candidate = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+
+    // Handle common shorthand: "web.whatsapp.com" -> "https://web.whatsapp.com"
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
     try {
         const parsed = new URL(candidate);
         if (!['http:', 'https:'].includes(parsed.protocol)) return null;
+        // Ensure hostname is valid (has at least one dot for domain, or is localhost)
+        const hostname = parsed.hostname;
+        if (!hostname || (!hostname.includes('.') && hostname !== 'localhost')) {
+            // Try adding www. if missing
+            if (!hostname.startsWith('www.')) {
+                try {
+                    const withWww = new URL(`https://www.${hostname}${parsed.pathname}${parsed.search}${parsed.hash}`);
+                    if (withWww.hostname.includes('.')) return withWww.toString();
+                } catch {}
+            }
+            return null;
+        }
         return parsed.toString();
     } catch {
         return null;

@@ -63,8 +63,15 @@ const showHistory = async () => {
         return;
     }
 
-    historyDropdown.innerHTML = history.map((query, i) => `
-        <button type="button" class="history-item" data-query="${query.replace(/"/g, '"')}" style="
+    // Build with DOM APIs: history entries are raw user input, so interpolating
+    // them into innerHTML would allow stored markup injection.
+    historyDropdown.innerHTML = '';
+    history.forEach((query, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-item';
+        btn.dataset.query = query;
+        btn.style.cssText = `
             width: 100%;
             padding: 0.6rem 1rem;
             text-align: left;
@@ -75,16 +82,21 @@ const showHistory = async () => {
             font-size: 0.9rem;
             cursor: pointer;
             transition: background 0.15s;
-        ">
-            <span style="display: flex; align-items: center; gap: 0.5rem;">
+        `;
+
+        const row = document.createElement('span');
+        row.style.cssText = 'display: flex; align-items: center; gap: 0.5rem;';
+        row.innerHTML = `
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); flex-shrink: 0;">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
-                </svg>
-                <span>${query}</span>
-            </span>
-        </button>
-    `).join('');
+                </svg>`;
+        const label = document.createElement('span');
+        label.textContent = query;
+        row.appendChild(label);
+        btn.appendChild(row);
+        historyDropdown.appendChild(btn);
+    });
 
     historyDropdown.hidden = false;
 
