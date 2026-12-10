@@ -34,20 +34,17 @@ const getDomain = (url) => {
 const sanitizeCustomLinks = (raw) => {
     if (!Array.isArray(raw)) return [];
     return raw
-        .map((item, idx) => {
+        .map((item) => {
             if (!item || typeof item !== 'object') {
-                console.debug(`[Links] Item ${idx}: not an object, skipping`);
                 return null;
             }
 
             const name = truncate(String(item.name || ''), CONFIG.maxLinkNameLength);
             const url = normalizeUrl(String(item.url || '').trim());
             if (!name) {
-                console.debug(`[Links] Item ${idx} (${item.url}): empty name, skipping`);
                 return null;
             }
             if (!url) {
-                console.debug(`[Links] Item ${idx} (${item.name}): invalid URL "${item.url}", skipping`);
                 return null;
             }
 
@@ -240,9 +237,7 @@ const addCustomLink = async () => {
 
 export const initLinks = async () => {
     const stored = await Storage.getJSON(CONFIG.keys.customLinks, []);
-    console.debug('[Links] Stored custom links:', stored);
     customLinks = sanitizeCustomLinks(stored);
-    console.debug('[Links] Sanitized custom links:', customLinks);
     void Storage.setJSON(CONFIG.keys.customLinks, customLinks);
 
     render();

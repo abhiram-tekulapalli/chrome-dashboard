@@ -21,16 +21,15 @@ export const normalizeUrl = (rawUrl) => {
     try {
         const parsed = new URL(candidate);
         if (!['http:', 'https:'].includes(parsed.protocol)) return null;
-        // Ensure hostname is valid (has at least one dot for domain, or is localhost)
+        // Require a dotted host with a plausible TLD: "foo" or "www.foo" are not
+        // real sites, and accepting them made any typed text resolve.
         const hostname = parsed.hostname;
-        if (!hostname || (!hostname.includes('.') && hostname !== 'localhost')) {
-            // Try adding www. if missing
-            if (!hostname.startsWith('www.')) {
-                try {
-                    const withWww = new URL(`https://www.${hostname}${parsed.pathname}${parsed.search}${parsed.hash}`);
-                    if (withWww.hostname.includes('.')) return withWww.toString();
-                } catch {}
-            }
+        const isLocalhost = hostname === 'localhost';
+        const labels = hostname.split('.').filter(Boolean);
+        // A bare "www.foo" has a www label but no real domain behind it.
+        const registrableLabels = labels[0] === 'www' ? labels.slice(1) : labels;
+        const hasTld = /\.[a-z]{2,}$/i.test(hostname) && registrableLabels.length >= 2;
+        if (!hostname || (!isLocalhost && !hasTld)) {
             return null;
         }
         return parsed.toString();
